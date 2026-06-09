@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071a3d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="Домашние тренировки" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <title>Тренировки A/B/C/D</title>
+
+  <style>
+    :root {
+      --blue: #071a3d;
+      --blue-2: #102b5c;
+      --green: #18a558;
+      --green-soft: #e9f8ef;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #132033;
+      --muted: #728096;
+      --line: #e4eaf2;
+      --danger: #d84747;
+      --shadow: 0 16px 35px rgba(7, 26, 61, 0.08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(24, 165, 88, 0.12), transparent 35%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 14px 34px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, var(--blue), var(--blue-2));
+      color: #fff;
+      border-radius: 30px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -45px;
+      top: -45px;
+      width: 150px;
+      height: 150px;
+      background: rgba(24, 165, 88, 0.22);
+      border-radius: 50%;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: 28px;
+      bottom: -48px;
+      width: 120px;
+      height: 120px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #dfeaff;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      margin: 16px 0 8px;
+      font-size: 30px;
+      line-height: 1.05;
+      letter-spacing: -0.9px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.45;
+      font-size: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      display: block;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 5px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0 0 13px;
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+      color: var(--blue);
+    }
+
+    .hint {
+      margin: -4px 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .field input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #f9fbfe;
+      color: var(--text);
+      border-radius: 17px;
+      padding: 15px 13px;
+      outline: none;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .field input:focus {
+      border-color: rgba(24, 165, 88, 0.8);
+      box-shadow: 0 0 0 4px rgba(24, 165, 88, 0.12);
+    }
+
+    .button {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 15px 16px;
+      min-height: 54px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 12px 20px rgba(7, 26, 61, 0.16);
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .button:active {
+      transform: scale(0.98);
+    }
+
+    .button.green {
+      background: var(--green);
+      box-shadow: 0 12px 20px rgba(24, 165, 88, 0.18);
+    }
+
+    .button.ghost {
+      background: #eef3f9;
+      color: var(--blue);
+      box-shadow: none;
+    }
+
+    .button.danger {
+      background: #fff0f0;
+      color: var(--danger);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.72;
+      cursor: default;
+      transform: none;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .metric {
+      background: #f6f9fd;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 9px;
+      text-align: center;
+      min-height: 82px;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--blue);
+      font-size: 20px;
+      line-height: 1.1;
+      word-break: break-word;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 6px;
+      line-height: 1.25;
+    }
+
+    .level {
+      margin-top: 13px;
+      padding: 14px;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #f4fbf7, #f8fbff);
+      border: 1px solid #dbeee4;
+    }
+
+    .level-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .level-title strong {
+      color: var(--blue);
+      font-size: 15px;
+    }
+
+    .level-title span {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 9px;
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .chip span {
+      color: var(--green);
+      font-weight: 950;
+    }
+
+    .today-box {
+      background: linear-gradient(145deg, #ffffff, #f7fbff);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .today-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .today-day {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .today-label {
+      background: var(--green-soft);
+      color: var(--green);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .today-workout {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 26px;
+      letter-spacing: -0.6px;
+    }
+
+    .today-text {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(58px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+    }
+
+    .day-card {
+      min-width: 58px;
+      background: #f8fbfe;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 10px 7px;
+      text-align: center;
+      position: relative;
+    }
+
+    .day-card.today {
+      border-color: rgba(7, 26, 61, 0.35);
+      box-shadow: inset 0 0 0 2px rgba(7, 26, 61, 0.06);
+    }
+
+    .day-card.done {
+      background: var(--green-soft);
+      border-color: rgba(24, 165, 88, 0.35);
+    }
+
+    .day-name {
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 950;
+      margin-bottom: 5px;
+    }
+
+    .day-icon {
+      font-size: 19px;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .day-type {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.1;
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check {
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      background: var(--green);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 14px rgba(24, 165, 88, 0.22);
+    }
+
+    .day-card.done .check {
+      display: flex;
+    }
+
+    .benefit-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .benefit-tile {
+      background: #f8fbfe;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: 15px;
+    }
+
+    .benefit-tile strong {
+      display: block;
+      color: var(--blue);
+      font-size: 23px;
+      line-height: 1.05;
+      margin-bottom: 7px;
+    }
+
+    .benefit-tile span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .benefit-text {
+      margin: 0;
+      background: var(--green-soft);
+      color: #1a6f40;
+      border: 1px solid rgba(24, 165, 88, 0.16);
+      border-radius: 18px;
+      padding: 13px;
+      line-height: 1.45;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .small-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .workout-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .workout {
+      border: 1px solid var(--line);
+      background: #f8fbfe;
+      border-radius: 19px;
+      padding: 14px;
+    }
+
+    .workout h3 {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 17px;
+    }
+
+    .workout p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 18px;
+      max-width: 492px;
+      margin: 0 auto;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 18px;
+      padding: 13px 15px;
+      box-shadow: 0 20px 45px rgba(7, 26, 61, 0.24);
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    noscript {
+      display: block;
+      background: #fff0f0;
+      color: #9f3333;
+      border: 1px solid #ffd2d2;
+      border-radius: 18px;
+      padding: 13px;
+      margin-bottom: 14px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 390px) {
+      .app {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .hero h1 {
+        font-size: 27px;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      .metrics {
+        gap: 7px;
+      }
+
+      .metric {
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+
+      .metric strong {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <noscript>
+      JavaScript отключён. Интерфейс виден, но сохранение, галочки и расчёты работать не будут. Да, браузер без JavaScript в 2026 году — это почти археология.
+    </noscript>
+
+    <header class="hero">
+      <div class="badge">🤖 Android • локально • GitHub Pages</div>
+      <h1>Домашние тренировки</h1>
+      <p>
+        Недельный план A/B/C/D: подтягивания, отжимания на брусьях и приседания.
+        Отмечай выполненные дни, следи за ИМТ, баллами и примерными калориями.
+      </p>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong id="heroWorkouts">0</strong>
+          <span>тренировок</span>
+        </div>
+        <div class="hero-stat">
+          <strong id="heroPoints">0</strong>
+          <span>баллов</span>
+        </div>
+        <div class="hero-stat">
+          <strong id="heroCalories">0</strong>
+          <span>ккал</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 class="section-title">Твои данные</h2>
+      <p class="hint">
+        Рост уже поставлен 190 см. Вес введи сам, потому что угадывать вес человека — занятие для весов, а не для кода.
+      </p>
+
+      <form id="profileForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="heightInput">Рост, см</label>
+            <input id="heightInput" type="number" inputmode="decimal" min="120" max="230" value="190" />
+          </div>
+
+          <div class="field">
+            <label for="weightInput">Вес, кг</label>
+            <input id="weightInput" type="number" inputmode="decimal" min="35" max="250" placeholder="Напр. 85" />
+          </div>
+        </div>
+
+        <button class="button" type="submit">Сохранить</button>
+      </form>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong id="bmiValue">—</strong>
+          <span>ИМТ</span>
+        </div>
+        <div class="metric">
+          <strong id="workoutsValue">0</strong>
+          <span>выполнено</span>
+        </div>
+        <div class="metric">
+          <strong id="pointsValue">0</strong>
+          <span>баллы пользы</span>
+        </div>
+      </div>
+
+      <div class="level">
+        <div class="level-title">
+          <strong>Текущий уровень</strong>
+          <span>Старт</span>
+        </div>
+
+        <div class="chips">
+          <div class="chip">Подтягивания <span>6 раз</span></div>
+          <div class="chip">Отжимания на брусьях <span>20 раз</span></div>
+          <div class="chip">Приседания <span>30 раз</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Сегодня</h2>
+
+      <div class="today-box">
+        <div class="today-top">
+          <div>
+            <div class="today-day" id="todayDay">Сегодняшний день определяется автоматически</div>
+            <h3 class="today-workout" id="todayWorkout">Тренировка по расписанию</h3>
+          </div>
+          <div class="today-label" id="todayLabel">План</div>
+        </div>
+
+        <p class="today-text" id="todayText">
+          Если сегодня тренировочный день, здесь появится кнопка выполнения. Если отдых — приложение честно даст тебе восстановиться, редкий случай гуманизма в интерфейсе.
+        </p>
+
+        <button class="button green" id="completeButton" type="button">
+          Отметить выполненной ✅
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Календарь недели</h2>
+      <p class="hint">
+        Галочка появляется после отметки выполненной тренировки. Счёт идёт за текущую неделю.
+      </p>
+
+      <div class="week-grid" id="weekCalendar">
+        <article class="day-card">
+          <div class="check">✓</div>
+          <div class="day-name">Пн</div>
+          <div class="day-icon">💪</div>
+          <div class="day-type">A</div>
+        </article>
+
+        <article class="day-card">
+          <div class="check">✓</div>
+          <div class="day-name">Вт</div>
+          <div class="day-icon">🔥</div>
+          <div class="day-type">B</div>
+        </article>
+
+        <article class="day-card">
+          <div class="check">✓</div>
+          <div class="day-name">Ср</div>
+          <div class="day-icon">🚶</div>
+          <div class="day-type">Отдых</div>
+        </article>
+
+        <article class="day-card">
+          <div class="check">✓</div>
+          <div class="day-name">Чт</div>
+          <div class="day-icon">⚡</div>
+          <div class="day-type">C</div>
+        </article>
+
+        <article class="day-card">
+          <div class="check">✓</div>
+          <div class="day-name">Пт</div>
+          <div class="day-icon">🌿</div>
+          <div class="day-type">Растяжка</div>
+        </article>
+
+        <article class="day-card">
+          <div class="check">✓</div>
+          <div class="day-name">Сб</div>
+          <div class="day-icon">🏋️</div>
+          <div class="day-type">D</div>
+        </article>
+
+        <article class="day-card">
+          <div class="check">✓</div>
+          <div class="day-name">Вс</div>
+          <div class="day-icon">😴</div>
+          <div class="day-type">Отдых</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Расчёт пользы</h2>
+
+      <div class="benefit-main">
+        <div class="benefit-tile">
+          <strong id="benefitPoints">0</strong>
+          <span>баллов пользы</span>
+        </div>
+
+        <div class="benefit-tile">
+          <strong id="caloriesValue">0</strong>
+          <span>примерно ккал</span>
+        </div>
+      </div>
+
+      <p class="benefit-text" id="benefitText">
+        Пока нет отмеченных тренировок. Начни с первой галочки.
+      </p>
+
+      <p class="small-note">
+        Калории считаются примерно по формуле: количество тренировок × вес × 4.2.
+        Это не медицинский прибор, а локальное приложение в браузере, так что без театра точности.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Состав тренировок</h2>
+      <p class="hint">
+        Все тренировки построены вокруг трёх упражнений: подтягивания, отжимания на брусьях и приседания.
+      </p>
+
+      <div class="workout-list">
+        <article class="workout">
+          <h3>Тренировка A — базовая</h3>
+          <p>
+            Подтягивания: 3 подхода по 3–4 раза.
+            Отжимания на брусьях: 3 подхода по 10–12 раз.
+            Приседания: 3 подхода по 18–20 раз.
+          </p>
+        </article>
+
+        <article class="workout">
+          <h3>Тренировка B — объём</h3>
+          <p>
+            Подтягивания: 4 подхода по 3 раза.
+            Отжимания на брусьях: 4 подхода по 8–10 раз.
+            Приседания: 4 подхода по 15–20 раз.
+          </p>
+        </article>
+
+        <article class="workout">
+          <h3>Тренировка C — техника</h3>
+          <p>
+            Подтягивания: 5 спокойных подходов по 2–3 раза.
+            Отжимания на брусьях: 3 подхода по 12–15 раз.
+            Приседания: 3 подхода по 20–25 раз.
+          </p>
+        </article>
+
+        <article class="workout">
+          <h3>Тренировка D — контрольная</h3>
+          <p>
+            Подтягивания: 3 подхода почти до максимума, но без полного отказа.
+            Отжимания на брусьях: 3 подхода по 12–18 раз.
+            Приседания: 3 подхода по 25–30 раз.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Управление</h2>
+
+      <div class="controls">
+        <button class="button ghost" id="refreshButton" type="button">Обновить</button>
+        <button class="button danger" id="resetButton" type="button">Сбросить</button>
+      </div>
+
+      <p class="small-note">
+        “Сбросить” очищает сохранённые данные localStorage после подтверждения.
+      </p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Сохранено</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "home_workouts_android_v1";
+
+      const weekPlan = [
+        {
+          short: "Пн",
+          full: "Понедельник",
+          type: "A",
+          title: "Тренировка A",
+          icon: "💪",
+          training: true,
+          description: "Базовая тренировка: подтягивания, брусья и приседания."
+        },
+        {
+          short: "Вт",
+          full: "Вторник",
+          type: "B",
+          title: "Тренировка B",
+          icon: "🔥",
+          training: true,
+          description: "Объёмная тренировка: больше подходов, спокойный темп."
+        },
+        {
+          short: "Ср",
+          full: "Среда",
+          type: "Отдых",
+          title: "Отдых / прогулка",
+          icon: "🚶",
+          training: false,
+          description: "Сегодня восстановление. Можно сделать прогулку и не изображать героя древней саги."
+        },
+        {
+          short: "Чт",
+          full: "Четверг",
+          type: "C",
+          title: "Тренировка C",
+          icon: "⚡",
+          training: true,
+          description: "Техническая тренировка: чистые повторения без спешки."
+        },
+        {
+          short: "Пт",
+          full: "Пятница",
+          type: "Растяжка",
+          title: "Отдых / лёгкая растяжка",
+          icon: "🌿",
+          training: false,
+          description: "День восстановления. Лёгкая растяжка, спокойная ходьба, без войны с собственными суставами."
+        },
+        {
+          short: "Сб",
+          full: "Суббота",
+          type: "D",
+          title: "Тренировка D",
+          icon: "🏋️",
+          training: true,
+          description: "Контрольная тренировка: подтягивания, брусья и приседания с хорошей техникой."
+        },
+        {
+          short: "Вс",
+          full: "Воскресенье",
+          type: "Отдых",
+          title: "Отдых",
+          icon: "😴",
+          training: false,
+          description: "Полный отдых. Мышцы растут не только от работы, но и от восстановления."
+        }
+      ];
+
+      const defaultState = {
+        height: 190,
+        weight: "",
+        completedDates: {}
+      };
+
+      const elements = {
+        profileForm: document.getElementById("profileForm"),
+        heightInput: document.getElementById("heightInput"),
+        weightInput: document.getElementById("weightInput"),
+
+        bmiValue: document.getElementById("bmiValue"),
+        workoutsValue: document.getElementById("workoutsValue"),
+        pointsValue: document.getElementById("pointsValue"),
+
+        heroWorkouts: document.getElementById("heroWorkouts"),
+        heroPoints: document.getElementById("heroPoints"),
+        heroCalories: document.getElementById("heroCalories"),
+
+        todayDay: document.getElementById("todayDay"),
+        todayWorkout: document.getElementById("todayWorkout"),
+        todayLabel: document.getElementById("todayLabel"),
+        todayText: document.getElementById("todayText"),
+        completeButton: document.getElementById("completeButton"),
+
+        weekCalendar: document.getElementById("weekCalendar"),
+
+        benefitPoints: document.getElementById("benefitPoints"),
+        caloriesValue: document.getElementById("caloriesValue"),
+        benefitText: document.getElementById("benefitText"),
+
+        refreshButton: document.getElementById("refreshButton"),
+        resetButton: document.getElementById("resetButton"),
+        toast: document.getElementById("toast")
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+
+          if (!saved) {
+            return { ...defaultState };
+          }
+
+          const parsed = JSON.parse(saved);
+
+          return {
+            height: parsed.height || defaultState.height,
+            weight: parsed.weight || defaultState.weight,
+            completedDates: parsed.completedDates || {}
+          };
+        } catch (error) {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (error) {
+          showToast("Не удалось сохранить данные. Проверь настройки браузера.");
+        }
+      }
+
+      function getLocalDateKey(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return year + "-" + month + "-" + day;
+      }
+
+      function getMonday(date) {
+        const result = new Date(date);
+        const day = result.getDay();
+        const diff = result.getDate() - day + (day === 0 ? -6 : 1);
+
+        result.setDate(diff);
+        result.setHours(0, 0, 0, 0);
+
+        return result;
+      }
+
+      function addDays(date, days) {
+        const result = new Date(date);
+        result.setDate(result.getDate() + days);
+        return result;
+      }
+
+      function getTodayIndex() {
+        const day = new Date().getDay();
+        return day === 0 ? 6 : day - 1;
+      }
+
+      function getCurrentWeekDates() {
+        const monday = getMonday(new Date());
+
+        return weekPlan.map(function (_, index) {
+          return addDays(monday, index);
+        });
+      }
+
+      function getCompletedCount() {
+        const dates = getCurrentWeekDates();
+
+        return dates.reduce(function (count, date, index) {
+          const planItem = weekPlan[index];
+          const key = getLocalDateKey(date);
+
+          if (planItem.training && state.completedDates[key]) {
+            return count + 1;
+          }
+
+          return count;
+        }, 0);
+      }
+
+      function getBMI() {
+        const height = Number(state.height);
+        const weight = Number(state.weight);
+
+        if (!height || !weight || height <= 0 || weight <= 0) {
+          return null;
+        }
+
+        const heightMeters = height / 100;
+        return weight / (heightMeters * heightMeters);
+      }
+
+      function getCalories(completedCount) {
+        const weight = Number(state.weight);
+
+        if (!weight || weight <= 0) {
+          return 0;
+        }
+
+        return Math.round(completedCount * weight * 4.2);
+      }
+
+      function getBMILabel(bmi) {
+        if (bmi === null) return "—";
+        if (bmi < 18.5) return bmi.toFixed(1) + " ниже нормы";
+        if (bmi < 25) return bmi.toFixed(1) + " норма";
+        if (bmi < 30) return bmi.toFixed(1) + " выше нормы";
+        return bmi.toFixed(1) + " высокий";
+      }
+
+      function renderProfile() {
+        elements.heightInput.value = state.height || 190;
+        elements.weightInput.value = state.weight || "";
+      }
+
+      function renderToday() {
+        const todayIndex = getTodayIndex();
+        const todayPlan = weekPlan[todayIndex];
+        const todayKey = getLocalDateKey(new Date());
+        const completed = Boolean(state.completedDates[todayKey]);
+
+        elements.todayDay.textContent = todayPlan.full;
+        elements.todayWorkout.textContent = todayPlan.title;
+        elements.todayText.textContent = todayPlan.description;
+        elements.todayLabel.textContent = todayPlan.training ? "Тренировка" : "Восстановление";
+
+        if (!todayPlan.training) {
+          elements.completeButton.textContent = "Сегодня восстановление 🌿";
+          elements.completeButton.disabled = true;
+          elements.completeButton.classList.remove("green");
+          return;
+        }
+
+        elements.completeButton.disabled = completed;
+
+        if (completed) {
+          elements.completeButton.textContent = "Выполнено ✅";
+          elements.completeButton.classList.add("green");
+        } else {
+          elements.completeButton.textContent = "Отметить выполненной ✅";
+          elements.completeButton.classList.add("green");
+        }
+      }
+
+      function renderCalendar() {
+        const todayIndex = getTodayIndex();
+        const weekDates = getCurrentWeekDates();
+
+        elements.weekCalendar.innerHTML = weekPlan.map(function (item, index) {
+          const dateKey = getLocalDateKey(weekDates[index]);
+          const isDone = Boolean(state.completedDates[dateKey]) && item.training;
+          const isToday = index === todayIndex;
+
+          return `
+            <article class="day-card ${isDone ? "done" : ""} ${isToday ? "today" : ""}">
+              <div class="check">✓</div>
+              <div class="day-name">${item.short}</div>
+              <div class="day-icon">${item.icon}</div>
+              <div class="day-type">${item.type}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderStats() {
+        const completedCount = getCompletedCount();
+        const points = completedCount * 10;
+        const calories = getCalories(completedCount);
+        const bmi = getBMI();
+
+        elements.bmiValue.textContent = getBMILabel(bmi);
+        elements.workoutsValue.textContent = completedCount;
+        elements.pointsValue.textContent = points;
+
+        elements.heroWorkouts.textContent = completedCount;
+        elements.heroPoints.textContent = points;
+        elements.heroCalories.textContent = calories;
+
+        elements.benefitPoints.textContent = points;
+        elements.caloriesValue.textContent = calories;
+
+        if (completedCount === 0) {
+          elements.benefitText.textContent = "Пока нет отмеченных тренировок. Начни с первой галочки.";
+        } else {
+          elements.benefitText.textContent =
+            "Ты выполнил " +
+            completedCount +
+            " тренировок. Это укрепляет мышцы, повышает выносливость и помогает держать режим.";
+        }
+      }
+
+      function render() {
+        renderProfile();
+        renderToday();
+        renderCalendar();
+        renderStats();
+      }
+
+      function showToast(message) {
+        elements.toast.textContent = message;
+        elements.toast.classList.add("show");
+
+        window.setTimeout(function () {
+          elements.toast.classList.remove("show");
+        }, 1800);
+      }
+
+      function saveProfile(event) {
+        event.preventDefault();
+
+        const height = Number(elements.heightInput.value);
+        const weight = Number(elements.weightInput.value);
+
+        if (!height || height < 120 || height > 230) {
+          showToast("Проверь рост. Значение должно быть от 120 до 230 см.");
+          return;
+        }
+
+        if (elements.weightInput.value && (!weight || weight < 35 || weight > 250)) {
+          showToast("Проверь вес. Значение должно быть от 35 до 250 кг.");
+          return;
+        }
+
+        state.height = height;
+        state.weight = elements.weightInput.value ? weight : "";
+
+        saveState();
+        renderStats();
+        showToast("Данные сохранены");
+      }
+
+      function markTodayCompleted() {
+        const todayIndex = getTodayIndex();
+        const todayPlan = weekPlan[todayIndex];
+
+        if (!todayPlan.training) {
+          showToast("Сегодня восстановление. Иногда отдых — это тоже работа.");
+          return;
+        }
+
+        const todayKey = getLocalDateKey(new Date());
+
+        if (state.completedDates[todayKey]) {
+          showToast("Эта тренировка уже отмечена");
+          return;
+        }
+
+        state.completedDates[todayKey] = true;
+        saveState();
+        render();
+        showToast("Тренировка отмечена ✅");
+      }
+
+      function resetApp() {
+        const confirmed = window.confirm("Сбросить все данные приложения? Рост, вес и галочки будут удалены.");
+
+        if (!confirmed) {
+          return;
+        }
+
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          localStorage.clear();
+        }
+
+        state = { ...defaultState };
+        render();
+        showToast("Данные сброшены");
+      }
+
+      elements.profileForm.addEventListener("submit", saveProfile);
+      elements.completeButton.addEventListener("click", markTodayCompleted);
+
+      elements.refreshButton.addEventListener("click", function () {
+        state = loadState();
+        render();
+        showToast("Обновлено");
+      });
+
+      elements.resetButton.addEventListener("click", resetApp);
+
+      render();
+    })();
+  </script>
+</body>
+</html>
